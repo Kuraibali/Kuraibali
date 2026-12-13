@@ -9,6 +9,13 @@ Digital marketer and web builder in Dubai. I help property and service businesse
 - **SEO and AI search:** technical SEO, AEO and GEO, so businesses show up in Google and in AI answers
 - **Automation:** AI assistants and WhatsApp automation for lead follow-up
 
+**Free measurement worksheets**
+
+[Download both calculators](https://raw.githubusercontent.com/Kuraibali/Kuraibali/main/worksheets/dubai-property.html) and open the HTML file in a browser. Everything runs locally.
+
+- [Saudi buyer campaign for a Dubai property](https://kuraib.site/work/saudi-investor-leads-dubai-real-estate) · With 97 forms across two audiences, how much better would the more expensive leads need to qualify? Change the assumed rate to find the break-even point.
+- [Dubai holiday-home search data](https://www.kuraibseo.site/seo-case-study-dubai-holiday-home) · A 28-day report included 12 days before the website relaunched. Pick a reporting date to check how much of the window covers the new site.
+
 **Selected work**
 
 - [kuraib.site](https://kuraib.site): my practice site, built as its own case study (React, Vite, Vercel)
