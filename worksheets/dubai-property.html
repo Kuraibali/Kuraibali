@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubai property marketing | Two measurement worksheets</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2eb;color:#142f36;font:17px/1.55 system-ui}main{width:min(940px,94%);margin:4vw auto}article{background:white;padding:clamp(20px,5vw,62px);margin-bottom:28px;border-top:6px solid #12685b}
+small{font:bold 13px system-ui;letter-spacing:.1em;color:#16695c}h1,h2{font:normal clamp(30px,4.7vw,49px)/1.1 Georgia;margin:.55em 0}a{color:#006456}label{display:block;font-weight:600}input{font:inherit;max-width:100%;padding:7px;border:1px solid #69898a;border-radius:4px}output{display:block;background:#e6f4ef;padding:18px;margin:18px 0;font-weight:600}table{border-collapse:collapse;width:100%;font-size:clamp(13px,2vw,17px)}th,td{text-align:right;border-bottom:1px solid #cbd6d2;padding:10px 3px}th:first-child,td:first-child{text-align:left}footer{font-size:14px;color:#47616a}button{padding:10px 16px;background:#14373c;color:white;border:none;cursor:pointer;margin-top:16px} @media print{article{break-after:page;padding:10px}body{font-size:14px;background:white}button{display:none}}
+</style>
+<main>
+<article id="ads"><small>KURAIB ALI &nbsp; / &nbsp; PAID MEDIA &nbsp; 01</small>
+<h1>When does a more expensive lead break even?</h1>
+<p>One Dubai property campaign ran two Meta audiences in Saudi Arabia from April to June 2026. The investor audience included Dammam as an additional city, so this comparison cannot isolate the effect of audience targeting.</p>
+<table><tr><th>Audience</th><th>Spend (AED)</th><th>Forms</th><th>AED / form</th></tr>
+<tr><td>Investor</td><td>7,630.19</td><td>56</td><td>136.25</td></tr>
+<tr><td>Family</td><td>6,147.47</td><td>41</td><td>149.94</td></tr></table>
+<p>Choose a hypothetical qualification rate for the investor audience. What share of family leads would need to qualify for both groups to cost the same per qualified lead?</p>
+<label>Investor leads that qualify (%) <input id="rate" type="number" min="0.01" max="100" step="0.01" value="20"></label>
+<output id="answer" aria-live="polite"></output>
+<p>Multiply the investor qualification rate by the ratio of family to investor cost per form. Calculations use unrounded costs. Both groups need the same qualification criteria and follow-up period. Actual qualification rates, viewings and sales remain unknown.</p>
+<footer>Source · Kuraib Ali, in-house campaign manager · <a href="https://kuraib.site/work/saudi-investor-leads-dubai-real-estate">Campaign details and Meta Ads Manager evidence</a></footer>
+<button onclick="window.print()">Print both worksheets</button></article>
+<article id="seo"><small>KURAIB ALI &nbsp; / &nbsp; ORGANIC SEARCH &nbsp; 02</small>
+<h2>How many days actually followed the relaunch?</h2>
+<p>Relegance Living relaunched its Dubai holiday-home website on 25 November 2026. The two later Google Search Console reports overlap for 22 days. Adding their totals would count those days twice.</p>
+<table><tr><th>2026 dates</th><th>Impressions</th><th>Clicks</th><th>Days from launch*</th></tr>
+<tr><td>10 Oct – 6 Nov</td><td>122</td><td>2</td><td>0 / 28</td></tr>
+<tr><td>7 Nov – 4 Dec</td><td>2,058</td><td>16</td><td>10 / 28</td></tr>
+<tr><td>13 Nov – 10 Dec</td><td>2,190</td><td>18</td><td>16 / 28</td></tr></table>
+<p>*Includes launch day. Change the report end date to check any rolling 28-day window for this launch.</p>
+<label>Last day of report <input type="date" id="end" value="2026-12-10"></label>
+<output id="days" aria-live="polite"></output>
+<p>The first full 28-day window including launch day ends 22 December. Compare 28 October–24 November with 25 November–22 December once data is complete. Consider seasonality, brand queries and changes in tracking before attributing growth to the rebuild. Search clicks alone cannot establish bookings.</p>
+<footer>Source · Kuraib Ali, in-house marketer · <a href="https://www.kuraibseo.site/seo-case-study-dubai-holiday-home">Relegance Living case study and Search Console readings</a></footer>
+</article></main>
+<script>
+const get=id=>document.getElementById(id)
+function threshold(p){return p*(6147.47/41)/(7630.19/56)}
+function countDays(end){return Math.max(0,Math.min(28,1+(end-Date.UTC(2026,10,25))/86400000))}
+function refresh(){
+ const p=get('rate').valueAsNumber, q=threshold(p), d=countDays(get('end').valueAsNumber)
+ get('answer').textContent=!(p>=.01&&p<=100)?'Enter a percentage between 0.01 and 100.':q>100?'Break-even would require more than 100% of family leads to qualify.':'Family break-even rate ≈ '+q.toFixed(2)+'% at AED '+(7630.19/56*100/p).toFixed(2)+' per qualified lead.'
+ get('days').textContent=Number.isFinite(d)?d+' days on or after launch and '+(28-d)+' days before launch.':'Select a complete date.'
+}
+document.addEventListener('input',refresh)
+refresh()
+</script></html>
+
